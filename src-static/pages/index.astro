@@ -1,0 +1,46 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { demoBlogs, demoFiles, demoSettings } from "@/lib/demo";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const href = (target: string) => `${base}${target}`;
+---
+<BaseLayout title={`${demoSettings.site_title} · 静态版`} description={demoSettings.bio}>
+  <section class="shell grid min-h-[72vh] items-center gap-12 py-16 lg:grid-cols-[1.2fr_.8fr]">
+    <div>
+      <p class="eyebrow mb-6">Read-only snapshot · GitHub Pages</p>
+      <h1 class="display max-w-4xl text-6xl md:text-8xl">把想法变成<br /><span class="text-[#ff785a]">长期作品。</span></h1>
+      <p class="muted mt-7 max-w-xl text-lg leading-8">{demoSettings.bio}</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a class="button primary" href={href("/blog")}>开始阅读 <span aria-hidden="true">→</span></a>
+        <a class="button" href={href("/files")}>浏览文件库</a>
+      </div>
+    </div>
+    <div class="glass relative overflow-hidden rounded-[2rem] p-7">
+      <div class="absolute -right-16 -top-16 size-48 rounded-full bg-[#ff785a]/20 blur-3xl"></div>
+      <p class="eyebrow">Static edition</p>
+      <p class="display mt-7 text-4xl">这是公开内容的只读快照，后台与安全下载功能运行在动态版。</p>
+      <div class="mt-12 grid grid-cols-2 gap-3 border-t border-white/10 pt-6">
+        <div><strong class="text-3xl">{demoBlogs.length}</strong><p class="muted mt-1 text-sm">公开文章</p></div>
+        <div><strong class="text-3xl">{demoFiles.length}</strong><p class="muted mt-1 text-sm">共享文件</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell py-12">
+    <div class="mb-7 flex items-end justify-between gap-4">
+      <div><p class="eyebrow">Latest writing</p><h2 class="display mt-3 text-4xl md:text-5xl">最近文章</h2></div>
+      <a class="muted text-sm hover:text-white" href={href("/blog")}>查看全部 →</a>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      {demoBlogs.map((post, index) => (
+        <a class:list={["card group p-6 transition hover:-translate-y-1 hover:border-[#ff785a]/50", index === 0 && "md:col-span-2 md:p-9"]} href={href(`/blog/${post.slug}`)}>
+          <div class="flex flex-wrap gap-2">{post.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          <h3 class:list={["display mt-6 group-hover:text-[#ff785a]", index === 0 ? "text-4xl md:text-5xl" : "text-3xl"]}>{post.title}</h3>
+          <p class="muted mt-4 max-w-2xl leading-7">{post.summary}</p>
+          <p class="mt-7 text-sm font-bold">阅读全文 →</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

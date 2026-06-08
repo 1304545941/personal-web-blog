@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { demoFiles } from "@/lib/demo";
+---
+<BaseLayout title="文件库 · Northstar Notes">
+  <section class="shell py-16">
+    <p class="eyebrow">Useful resources</p>
+    <h1 class="display mt-4 text-6xl md:text-7xl">文件库</h1>
+    <p class="muted mt-5 max-w-xl leading-7">静态版展示公开文件信息。安全下载链接需要由动态版服务端生成。</p>
+  </section>
+  <section class="shell grid gap-4 pb-16 md:grid-cols-2">
+    {demoFiles.map((file) => (
+      <article class="card p-6">
+        <span class="tag">{file.category}</span>
+        <h2 class="display mt-7 text-3xl">{file.name}</h2>
+        <p class="muted mt-3 min-h-12 leading-6">{file.description}</p>
+        <span class="button mt-7 cursor-not-allowed opacity-60">动态版提供安全下载</span>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

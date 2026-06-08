@@ -1,0 +1,23 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPublicBlog } from "@/lib/supabase";
+import { marked } from "marked";
+import sanitizeHtml from "sanitize-html";
+
+const post = await getPublicBlog(Astro.params.slug ?? "");
+if (!post) return Astro.redirect("/404");
+const html = sanitizeHtml(await marked.parse(post.content), {
+  allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
+  allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, img: ["src", "alt", "title", "loading"] },
+});
+---
+<BaseLayout title={`${post.title} · Northstar Notes`} description={post.summary}>
+  <article class="shell max-w-3xl py-16">
+    <a class="muted text-sm hover:text-white" href="/blog">← 返回博客</a>
+    <div class="mt-12 flex flex-wrap gap-2">{post.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+    <h1 class="display mt-6 text-5xl md:text-7xl">{post.title}</h1>
+    <p class="muted mt-6 text-lg leading-8">{post.summary}</p>
+    <div class="muted mt-8 border-y border-white/10 py-4 text-sm">发布于 {new Date(post.created_at).toLocaleDateString("zh-CN")} · 更新于 {new Date(post.updated_at).toLocaleDateString("zh-CN")}</div>
+    <div class="prose mt-12" set:html={html}></div>
+  </article>
+</BaseLayout>

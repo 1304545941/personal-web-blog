@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Northstar Notes",
+  description = "A personal space for ideas, experiments, and useful files.",
+} = Astro.props;
+const path = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const pagePath = base && path.startsWith(base) ? path.slice(base.length) || "/" : path;
+const href = (target: string) => `${base}${target}`;
+const isStaticSnapshot = import.meta.env.STATIC_SNAPSHOT === "true";
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="shell flex items-center justify-between py-6">
+      <a href={href("/")} class="flex items-center gap-3 font-black tracking-tight">
+        <span class="grid size-9 place-items-center rounded-full border border-white/15 bg-white/5 text-[#ff785a]">N</span>
+        <span>Northstar Notes</span>
+      </a>
+      <nav class="glass flex items-center gap-1 rounded-full p-1 text-sm" aria-label="主导航">
+        <a class:list={["rounded-full px-3 py-2", pagePath === "/" && "bg-white/10"]} href={href("/")}>首页</a>
+        <a class:list={["rounded-full px-3 py-2", pagePath.startsWith("/blog") && "bg-white/10"]} href={href("/blog")}>博客</a>
+        <a class:list={["rounded-full px-3 py-2", pagePath.startsWith("/files") && "bg-white/10"]} href={href("/files")}>文件</a>
+        {isStaticSnapshot
+          ? <span class="rounded-full bg-white/10 px-3 py-2 font-bold">静态版</span>
+          : <a class="rounded-full bg-[#ff785a] px-3 py-2 font-bold text-black" href="/login">管理</a>}
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="shell mt-24 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-8 text-sm text-[#a7a39b]">
+      <p>© {new Date().getFullYear()} Northstar Notes</p>
+      <p>Ideas become clearer when they are shared.</p>
+    </footer>
+  </body>
+</html>

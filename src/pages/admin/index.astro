@@ -1,0 +1,8 @@
+---
+import AdminConsole from "@/components/AdminConsole";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { browserConfig } from "@/lib/supabase";
+---
+<BaseLayout title="管理后台 · Northstar Notes">
+  <AdminConsole client:load url={browserConfig.url} anonKey={browserConfig.anonKey} />
+</BaseLayout>

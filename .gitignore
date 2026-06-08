@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.netlify/
+.astro/
+.env
+.env.local
+.DS_Store
+*.log
+.codex-skills-staging/

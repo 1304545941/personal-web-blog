@@ -1,0 +1,24 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPublicBlogs } from "@/lib/supabase";
+const blogs = await getPublicBlogs();
+const tags = [...new Set(blogs.flatMap((post) => post.tags))];
+---
+<BaseLayout title="博客 · Northstar Notes">
+  <section class="shell py-16">
+    <p class="eyebrow">Writing archive</p>
+    <h1 class="display mt-4 text-6xl md:text-7xl">博客文章</h1>
+    <p class="muted mt-5 max-w-xl leading-7">关于技术、设计、个人知识系统，以及那些值得写清楚的想法。</p>
+    <div class="mt-8 flex flex-wrap gap-2"><span class="tag">全部 {blogs.length}</span>{tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+  </section>
+  <section class="shell grid gap-4 pb-16">
+    {blogs.map((post) => (
+      <a class="card group grid gap-5 p-6 transition hover:border-[#ff785a]/50 md:grid-cols-[9rem_1fr_auto] md:items-center" href={`/blog/${post.slug}`}>
+        <time class="muted text-sm">{new Date(post.created_at).toLocaleDateString("zh-CN")}</time>
+        <div><h2 class="display text-3xl group-hover:text-[#ff785a]">{post.title}</h2><p class="muted mt-2">{post.summary}</p></div>
+        <span class="text-xl" aria-hidden="true">↗</span>
+      </a>
+    ))}
+    {blogs.length === 0 && <div class="card p-10 text-center"><p class="display text-3xl">暂时还没有公开文章</p><p class="muted mt-3">新的想法正在路上。</p></div>}
+  </section>
+</BaseLayout>

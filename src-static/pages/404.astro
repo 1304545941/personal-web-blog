@@ -1,0 +1,9 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<BaseLayout title="页面未找到 · Northstar Notes">
+  <section class="shell grid min-h-[65vh] place-items-center py-16 text-center">
+    <div><p class="eyebrow">404</p><h1 class="display mt-4 text-6xl">这里没有内容</h1><a class="button primary mt-8" href={`${base}/`}>返回首页</a></div>
+  </section>
+</BaseLayout>

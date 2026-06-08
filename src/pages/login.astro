@@ -1,0 +1,8 @@
+---
+import LoginForm from "@/components/LoginForm";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { browserConfig } from "@/lib/supabase";
+---
+<BaseLayout title="管理员登录 · Northstar Notes">
+  <section class="shell grid min-h-[70vh] place-items-center py-16"><LoginForm client:load url={browserConfig.url} anonKey={browserConfig.anonKey} /></section>
+</BaseLayout>
